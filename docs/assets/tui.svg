@@ -1,267 +1,181 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="976" height="678" viewBox="0 0 976 678" role="img" aria-label="isowho TUI - search">
 <rect width="976" height="678" rx="10" fill="#FAEBC8"/>
 <rect x="16.0" y="3" width="50.6" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#FF6B1A" font-weight="bold" xml:space="preserve">ISOWHO</text>
+<text x="16.0" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">ISOWHO</text>
 <rect x="66.6" y="3" width="286.6" height="19" fill="#FAEBC8"/>
-<text x="66.6" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve"> every Linux ISO, official + niche</text>
-<rect x="353.2" y="3" width="25.3" height="19" fill="#FAEBC8"/>
-<text x="353.2" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">   </text>
-<rect x="378.5" y="3" width="67.4" height="19" fill="#FAEBC8"/>
-<text x="378.5" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">search: </text>
-<rect x="445.9" y="3" width="33.7" height="19" fill="#FAEBC8"/>
-<text x="445.9" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" font-weight="bold" xml:space="preserve">arch</text>
+<text x="66.6" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> every Linux ISO, official + niche</text>
+<rect x="353.2" y="3" width="126.4" height="19" fill="#FAEBC8"/>
+<text x="353.2" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">   search: arch</text>
 <rect x="479.6" y="3" width="480.5" height="19" fill="#FAEBC8"/>
 <text x="479.6" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                         </text>
 <rect x="16.0" y="22" width="944.2" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="35" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
-<rect x="16.0" y="41" width="413.1" height="19" fill="#E07A3D"/>
-<text x="16.0" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" font-weight="bold" xml:space="preserve">✓ Arch Linux                           Installer </text>
-<rect x="429.1" y="41" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="429.1" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="437.5" y="41" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
-<rect x="445.9" y="41" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="445.9" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="454.4" y="41" width="84.3" height="19" fill="#FAEBC8"/>
-<text x="454.4" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" font-weight="bold" xml:space="preserve">Arch Linux</text>
+<text x="16.0" y="35" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<rect x="16.0" y="41" width="413.1" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">✓ Arch Linux                           Installer </text>
+<rect x="429.1" y="41" width="16.9" height="19" fill="#FAEBC8"/>
+<text x="429.1" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> │</text>
+<rect x="445.9" y="41" width="92.7" height="19" fill="#FAEBC8"/>
+<text x="445.9" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> Arch Linux</text>
 <rect x="538.7" y="41" width="421.5" height="19" fill="#FAEBC8"/>
 <text x="538.7" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
 <rect x="16.0" y="60" width="413.1" height="19" fill="#FAEBC8"/>
 <text x="16.0" y="73" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">○ Omarchy                               Hyprland </text>
-<rect x="429.1" y="60" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="429.1" y="73" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="437.5" y="60" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="73" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
-<rect x="445.9" y="60" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="445.9" y="73" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="454.4" y="60" width="210.8" height="19" fill="#FAEBC8"/>
-<text x="454.4" y="73" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve">Arch · Installer · x86_64</text>
+<rect x="429.1" y="60" width="16.9" height="19" fill="#FAEBC8"/>
+<text x="429.1" y="73" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> │</text>
+<rect x="445.9" y="60" width="219.2" height="19" fill="#FAEBC8"/>
+<text x="445.9" y="73" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> Arch · Installer · x86_64</text>
 <rect x="665.1" y="60" width="295.1" height="19" fill="#FAEBC8"/>
 <text x="665.1" y="73" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                   </text>
 <rect x="16.0" y="79" width="413.1" height="19" fill="#FAEBC8"/>
 <text x="16.0" y="92" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">✓ CachyOS Desktop                     KDE Plasma </text>
-<rect x="429.1" y="79" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="429.1" y="92" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="437.5" y="79" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="92" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="429.1" y="79" width="16.9" height="19" fill="#FAEBC8"/>
+<text x="429.1" y="92" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> │</text>
 <rect x="445.9" y="79" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="92" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
 <rect x="16.0" y="98" width="413.1" height="19" fill="#FAEBC8"/>
 <text x="16.0" y="111" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">○ Pond (Butterfly)                          niri </text>
-<rect x="429.1" y="98" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="429.1" y="111" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="437.5" y="98" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="111" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="429.1" y="98" width="16.9" height="19" fill="#FAEBC8"/>
+<text x="429.1" y="111" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> │</text>
 <rect x="445.9" y="98" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="111" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> Rolling release, monthly ISO.                               </text>
-<rect x="16.0" y="117" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="130" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="117" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="130" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="117" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="130" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="117" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="130" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="136" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="149" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="136" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="149" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
-<rect x="445.9" y="136" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="445.9" y="149" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="454.4" y="136" width="67.4" height="19" fill="#FAEBC8"/>
-<text x="454.4" y="149" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" opacity="0.62" xml:space="preserve">homepage</text>
+<rect x="16.0" y="136" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="149" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
+<rect x="445.9" y="136" width="75.9" height="19" fill="#FAEBC8"/>
+<text x="445.9" y="149" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> homepage</text>
 <rect x="521.8" y="136" width="438.4" height="19" fill="#FAEBC8"/>
 <text x="521.8" y="149" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> https://archlinux.org/download/                    </text>
-<rect x="16.0" y="155" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="168" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="155" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="168" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="155" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="168" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="155" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="168" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="174" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="187" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="174" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="187" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
-<rect x="445.9" y="174" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="445.9" y="187" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="454.4" y="174" width="177.0" height="19" fill="#FAEBC8"/>
-<text x="454.4" y="187" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve">✓ resolved 2026-12-24</text>
+<rect x="16.0" y="174" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="187" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
+<rect x="445.9" y="174" width="185.5" height="19" fill="#FAEBC8"/>
+<text x="445.9" y="187" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> ✓ resolved 2026-12-24</text>
 <rect x="631.4" y="174" width="328.8" height="19" fill="#FAEBC8"/>
 <text x="631.4" y="187" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                       </text>
-<rect x="16.0" y="193" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="206" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="193" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="206" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="193" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="206" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="193" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="206" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> file    archlinux-2026.12.01-x86_64.iso                     </text>
-<rect x="16.0" y="212" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="225" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="212" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="225" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="212" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="225" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="212" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="225" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> version 2026.12.01                                          </text>
-<rect x="16.0" y="231" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="244" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="231" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="244" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="231" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="244" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="231" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="244" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> size    1.1 GB                                              </text>
-<rect x="16.0" y="250" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="263" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="250" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="263" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="250" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="263" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="250" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="263" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> sha256  aaaaaaaaaaaaaaaa…aaaaaaaa                           </text>
-<rect x="16.0" y="269" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="282" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="269" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="282" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
-<rect x="445.9" y="269" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="445.9" y="282" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="454.4" y="269" width="505.8" height="19" fill="#FAEBC8"/>
-<text x="454.4" y="282" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" opacity="0.62" xml:space="preserve">source  https://geo.mirror.pkgbuild.com/iso/latest/sha256su…</text>
-<rect x="16.0" y="288" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="301" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="288" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="301" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="269" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="282" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
+<rect x="445.9" y="269" width="514.2" height="19" fill="#FAEBC8"/>
+<text x="445.9" y="282" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> source  https://geo.mirror.pkgbuild.com/iso/latest/sha256su…</text>
+<rect x="16.0" y="288" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="301" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="288" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="301" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="307" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="320" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="307" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="320" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
-<rect x="445.9" y="307" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="445.9" y="320" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="454.4" y="307" width="42.1" height="19" fill="#FAEBC8"/>
-<text x="454.4" y="320" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">Enter</text>
+<rect x="16.0" y="307" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="320" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
+<rect x="445.9" y="307" width="50.6" height="19" fill="#FAEBC8"/>
+<text x="445.9" y="320" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> Enter</text>
 <rect x="496.5" y="307" width="463.6" height="19" fill="#FAEBC8"/>
 <text x="496.5" y="320" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> → wget -c archlinux-2026.12.01-x86_64.iso             </text>
-<rect x="16.0" y="326" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="339" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="326" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="339" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="326" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="339" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="326" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="339" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="345" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="358" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="345" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="358" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="345" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="358" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="345" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="358" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="364" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="377" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="364" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="377" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="364" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="377" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="364" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="377" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="383" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="396" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="383" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="396" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="383" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="396" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="383" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="396" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="402" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="415" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="402" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="415" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="402" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="415" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="402" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="415" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="421" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="434" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="421" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="434" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="421" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="434" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="421" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="434" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="440" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="453" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="440" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="453" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="440" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="453" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="440" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="453" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="459" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="472" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="459" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="472" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="459" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="472" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="459" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="472" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="478" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="491" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="478" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="491" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="478" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="491" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="478" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="491" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="497" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="510" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="497" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="510" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="497" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="510" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="497" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="510" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="516" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="529" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="516" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="529" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="516" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="529" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="516" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="529" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="535" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="548" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="535" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="548" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="535" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="548" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="535" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="548" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
-<rect x="16.0" y="554" width="421.5" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="567" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  </text>
-<rect x="437.5" y="554" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="437.5" y="567" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">│</text>
+<rect x="16.0" y="554" width="429.9" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="567" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                  │</text>
 <rect x="445.9" y="554" width="514.2" height="19" fill="#FAEBC8"/>
 <text x="445.9" y="567" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                                             </text>
 <rect x="16.0" y="573" width="944.2" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="586" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#E07A3D" xml:space="preserve">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="16.0" y="586" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">────────────────────────────────────────────────────────────────────────────────────────────────────────────────</text>
 <rect x="16.0" y="592" width="944.2" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="605" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">40 ISOs · type to search · Enter downloads with wget -c                                                         </text>
-<rect x="16.0" y="611" width="50.6" height="19" fill="#16191F"/>
-<text x="16.0" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#FAEBC8" xml:space="preserve"> type </text>
+<text x="16.0" y="605" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">74 ISOs · type to search · Enter downloads with wget -c                                                         </text>
+<rect x="16.0" y="611" width="50.6" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> type </text>
 <rect x="66.6" y="611" width="67.4" height="19" fill="#FAEBC8"/>
-<text x="66.6" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve"> search </text>
-<rect x="134.0" y="611" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="134.0" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="142.4" y="611" width="33.7" height="19" fill="#16191F"/>
-<text x="142.4" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#FAEBC8" xml:space="preserve"> ↑↓ </text>
+<text x="66.6" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> search </text>
+<rect x="134.0" y="611" width="42.1" height="19" fill="#FAEBC8"/>
+<text x="134.0" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">  ↑↓ </text>
 <rect x="176.2" y="611" width="50.6" height="19" fill="#FAEBC8"/>
-<text x="176.2" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve"> move </text>
-<rect x="226.8" y="611" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="226.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="235.2" y="611" width="42.1" height="19" fill="#16191F"/>
-<text x="235.2" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#FAEBC8" xml:space="preserve"> Tab </text>
+<text x="176.2" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> move </text>
+<rect x="226.8" y="611" width="50.6" height="19" fill="#FAEBC8"/>
+<text x="226.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">  Tab </text>
 <rect x="277.3" y="611" width="67.4" height="19" fill="#FAEBC8"/>
-<text x="277.3" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve"> family </text>
-<rect x="344.8" y="611" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="344.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="353.2" y="611" width="25.3" height="19" fill="#16191F"/>
-<text x="353.2" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#FAEBC8" xml:space="preserve"> R </text>
+<text x="277.3" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> family </text>
+<rect x="344.8" y="611" width="33.7" height="19" fill="#FAEBC8"/>
+<text x="344.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">  R </text>
 <rect x="378.5" y="611" width="75.9" height="19" fill="#FAEBC8"/>
-<text x="378.5" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve"> resolve </text>
-<rect x="454.4" y="611" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="454.4" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="462.8" y="611" width="59.0" height="19" fill="#16191F"/>
-<text x="462.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#FAEBC8" xml:space="preserve"> Enter </text>
+<text x="378.5" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> resolve </text>
+<rect x="454.4" y="611" width="67.4" height="19" fill="#FAEBC8"/>
+<text x="454.4" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">  Enter </text>
 <rect x="521.8" y="611" width="143.3" height="19" fill="#FAEBC8"/>
-<text x="521.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve"> get via wget -c </text>
-<rect x="665.1" y="611" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="665.1" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="673.5" y="611" width="25.3" height="19" fill="#16191F"/>
-<text x="673.5" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#FAEBC8" xml:space="preserve"> C </text>
+<text x="521.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> get via wget -c </text>
+<rect x="665.1" y="611" width="33.7" height="19" fill="#FAEBC8"/>
+<text x="665.1" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">  C </text>
 <rect x="698.8" y="611" width="84.3" height="19" fill="#FAEBC8"/>
-<text x="698.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve"> copy URL </text>
-<rect x="783.1" y="611" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="783.1" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="791.6" y="611" width="25.3" height="19" fill="#16191F"/>
-<text x="791.6" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#FAEBC8" xml:space="preserve"> O </text>
+<text x="698.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> copy URL </text>
+<rect x="783.1" y="611" width="33.7" height="19" fill="#FAEBC8"/>
+<text x="783.1" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">  O </text>
 <rect x="816.8" y="611" width="92.7" height="19" fill="#FAEBC8"/>
-<text x="816.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#028391" xml:space="preserve"> open page </text>
-<rect x="909.6" y="611" width="8.4" height="19" fill="#FAEBC8"/>
-<text x="909.6" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> </text>
-<rect x="918.0" y="611" width="42.1" height="19" fill="#16191F"/>
-<text x="918.0" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#FAEBC8" xml:space="preserve"> Esc </text>
+<text x="816.8" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve"> open page </text>
+<rect x="909.6" y="611" width="50.6" height="19" fill="#FAEBC8"/>
+<text x="909.6" y="624" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">  Esc </text>
 <rect x="16.0" y="630" width="649.1" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="643" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" opacity="0.62" xml:space="preserve">official sources · checksum pinned before download · wget -c resumes partials</text>
+<text x="16.0" y="643" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">official sources · checksum pinned before download · wget -c resumes partials</text>
 <rect x="665.1" y="630" width="295.1" height="19" fill="#FAEBC8"/>
 <text x="665.1" y="643" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">                                   </text>
 </svg>

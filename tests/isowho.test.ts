@@ -7,6 +7,12 @@ import {
   parseSums,
   resolveEntry,
 } from "../src/core.ts";
+import {
+  catalogMatch,
+  parseDistroWatchHomepage,
+  parseDistroWatchSearch,
+  searchDiscovered,
+} from "../src/discover.ts";
 import { fitLine, handleKey, initialState, render, visibleEntries, visibleWidth } from "../src/tui.ts";
 
 const HASH = "a".repeat(64);
@@ -14,7 +20,7 @@ const HASH2 = "b".repeat(64);
 
 describe("catalog", () => {
   test("broad, unique ids, official https sources", () => {
-    expect(CATALOG.length).toBeGreaterThanOrEqual(38);
+    expect(CATALOG.length).toBeGreaterThanOrEqual(70);
     expect(new Set(CATALOG.map((e) => e.id)).size).toBe(CATALOG.length);
     for (const e of CATALOG) {
       expect(e.homepage.startsWith("https://")).toBe(true);
@@ -197,6 +203,78 @@ describe("niche resolvers (fake fetch)", () => {
     const r = await resolveEntry(findEntry("bazzite")!, async () => `${HASH}  bazzite-stable-amd64.iso`);
     expect(r.filename).toBe("bazzite-stable-amd64.iso");
     expect(r.sha256).toBe(HASH);
+  });
+  test("sourceforge net.sf.files sha256 + version dirs", async () => {
+    const entry = findEntry("antix")!;
+    const page = (version: string, file: string) =>
+      `<script>var net.sf.files = ${JSON.stringify({
+        [`antiX-${version}`]: { type: "d" },
+        [file]: {
+          type: "f",
+          name: file,
+          sha256: HASH,
+          download_url: `https://sourceforge.net/projects/antix-linux/files/Final/antiX-${version}/${file}/download`,
+        },
+      })};</script>`;
+    const fetchText = async (url: string) => {
+      if (url.endsWith("/Final/") || url.endsWith("/Final/antiX-26.1"))
+        return page("26.1", "antiX-26.1_x64-full.iso");
+      if (url.endsWith(".iso/download"))
+        return `${HASH}  antiX-26.1_x64-full.iso`;
+      throw new Error(`unexpected ${url}`);
+    };
+    const r = await resolveEntry(entry, fetchText);
+    expect(r.filename).toBe("antiX-26.1_x64-full.iso");
+    expect(r.version).toBe("26.1");
+    expect(r.sha256).toBe(HASH);
+    expect(r.url).toContain("sourceforge.net/projects/antix-linux/files/");
+  });
+  test("page checksumHrefSuffix (nobara)", async () => {
+    const html = `<a href="https://nobara-images.nobaraproject.org/Nobara-44-Desktop-2026-12-11.iso.sha256sum">sum</a>
+      <a data-url="https://nobara-images.nobaraproject.org/Nobara-44-Desktop-2026-12-11.iso">iso</a>`;
+    const r = await resolveEntry(findEntry("nobara")!, async (url) => {
+      if (url.endsWith(".sha256sum")) return `${HASH}  Nobara-44-Desktop-2026-12-11.iso`;
+      return html;
+    });
+    expect(r.filename).toBe("Nobara-44-Desktop-2026-12-11.iso");
+    expect(r.sha256).toBe(HASH);
+    expect(r.version).toBe("44");
+  });
+});
+
+describe("distrowatch discovery", () => {
+  const html = [
+    `<b>1. <a href="cachyos">CachyOS</a> (1)</b><br>An Arch-based distro.<br><br>`,
+    `<b>2. <a href="mx">MX Linux</a> (2)</b><br>A Debian-based &amp; fast distro.<br><br>`,
+    `<b>3. <a href="popos">Pop!_OS</a> (3)</b><br>COSMIC desktop.<br><br>`,
+  ].join("\n");
+  const distros = parseDistroWatchSearch(html);
+
+  test("parses rank, slug, name, description", () => {
+    expect(distros).toHaveLength(3);
+    expect(distros[0]).toEqual({
+      id: "cachyos",
+      name: "CachyOS",
+      rank: 1,
+      description: "An Arch-based distro.",
+      distrowatch: "https://distrowatch.com/table.php?distribution=cachyos",
+    });
+    expect(distros[1].description).toBe("A Debian-based & fast distro.");
+  });
+  test("homepage parser", () => {
+    expect(
+      parseDistroWatchHomepage(
+        '<th class="Info">Home Page</th><td class="Info"><a href="https://mxlinux.org/">MX</a></td>',
+      ),
+    ).toBe("https://mxlinux.org/");
+    expect(parseDistroWatchHomepage("<html>no info</html>")).toBeUndefined();
+  });
+  test("search + catalog match", () => {
+    expect(searchDiscovered("cachy", distros).map((d) => d.id)).toEqual(["cachyos"]);
+    expect(searchDiscovered("", distros).map((d) => d.rank)).toEqual([1, 2, 3]);
+    expect(catalogMatch(distros[0])).toBe("cachyos");
+    expect(catalogMatch(distros[1])).toBe("mx");
+    expect(catalogMatch(distros[2])).toBeUndefined();
   });
 });
 

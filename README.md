@@ -4,7 +4,7 @@
 
 **Every Linux ISO in your terminal — official + niche sources, checksum pinned, `wget -c` download.**
 
-![version](https://img.shields.io/badge/version-0.2.0-FF6B1A) ![license](https://img.shields.io/badge/license-MIT-028391) ![bun](https://img.shields.io/badge/Bun-zero_deps-16191F) ![TUI+CLI](https://img.shields.io/badge/TUI%2BCLI-museum-FAEBC8)
+![version](https://img.shields.io/badge/version-0.3.0-FF6B1A) ![license](https://img.shields.io/badge/license-MIT-028391) ![bun](https://img.shields.io/badge/Bun-zero_deps-16191F) ![TUI+CLI](https://img.shields.io/badge/TUI%2BCLI-museum-FAEBC8)
 
 </div>
 
@@ -12,10 +12,12 @@
 
 You want a fresh ISO. The distro site wants you to click through three
 pages, pick a mirror, and trust that the file you got is the file they
-published. isowho skips the ceremony: search 40 ISOs — mainstream and
-niche — from the terminal, resolve the current version against the
-project's **own checksum source**, and download with plain `wget -c`, so
-a dropped connection resumes instead of restarting a 6 GB ISO.
+published. isowho skips the ceremony: search 74 downloadable ISOs —
+mainstream and niche — from the terminal, resolve the current version
+against the project's **own checksum source**, and download with plain
+`wget -c`, so a dropped connection resumes instead of restarting a 6 GB
+ISO. A DistroWatch-backed `discover` cache adds ~1,250 more distro names
+for browsing (clearly labelled as having no ISO resolver yet).
 
 Part of the `*who` series: [ghwho](https://github.com/MShahine/ghwho)
 (which GitHub account), envwho, pathwho, hackwho — same museum palette,
@@ -50,6 +52,8 @@ isowho get ubuntu         # resolve + wget -c (resumes partials)
 isowho get omarchy --dir ~/isos
 isowho verify debian ~/Downloads/isos/debian-13.8.0-amd64-netinst.iso
 isowho sync               # resolve the whole catalog into the cache
+isowho discover popos     # find a distro in the DistroWatch cache
+isowho discover update    # refresh the DistroWatch cache
 isowho doctor
 ```
 
@@ -68,6 +72,8 @@ distro publishes truth, and `resolve` fetches it live:
 | GitHub latest release + `.sha256` sidecar | Omarchy |
 | Download page with embedded JSON records | Luma |
 | Download page link + printed checksum | Voyager (SHA1) |
+| Download page link + `.sha256sum` sidecar | Nobara |
+| SourceForge `net.sf.files` embedded sha256 | MX Linux, antiX, Q4OS, SparkyLinux, Linux Lite, Peppermint |
 | Stable URL serving the ISO + sidecar | Pond |
 | Project download listing + `.sha256` | Butterbian / Butterknife |
 
@@ -101,8 +107,10 @@ Uppercase commands, lowercase types into search — searching `arch` or
 
 | Command | What |
 |---|---|
-| `list [--family F] [--json]` | catalog, ✓ = resolved |
-| `search <query> [--json]` | search name / desktop / family / arch |
+| `list [--all] [--family F] [--json]` | catalog, ✓ = resolved; `--all` adds cached discovery hits |
+| `search <query> [--all] [--json]` | search name / desktop / family / arch |
+| `discover [query] [--json] [--limit N]` | search DistroWatch discovery cache (auto-fetches once if empty) |
+| `discover update [--homepages] [--limit N]` | refresh DistroWatch cache; `--homepages` fetches official home links |
 | `resolve <id> [--json]` | fetch official sums, pin version + sha256 + size |
 | `get <id> [--via wget\|print] [--dir DIR]` | resolve, then `wget -c` download |
 | `verify <id> <file>` | sha256 a local ISO vs official (exit 3 on mismatch) |
@@ -117,22 +125,42 @@ Environment: `ISOWHO_DIR` (default `~/Downloads/isos`), `ISOWHO_CACHE`,
 
 ## Catalog
 
-Mainstream: Ubuntu Desktop/Server LTS, Kubuntu, Xubuntu, Lubuntu,
-Debian netinst + DVD-1, Linux Mint Cinnamon/MATE/Xfce, Arch, CachyOS,
-Fedora Workstation + KDE, Rocky boot + DVD, AlmaLinux minimal, openSUSE
-Tumbleweed, Kali installer + everything, Alpine standard + extended,
-Void Xfce + base, Gentoo minimal, Tails.
+Mainstream: Ubuntu Desktop/Server/Budgie/Edubuntu LTS, Kubuntu,
+Xubuntu, Lubuntu, Debian netinst + DVD-1, Linux Mint Cinnamon/MATE/Xfce
++ LMDE, Zorin Core/Education/Lite, MX Linux Xfce + KDE, antiX full +
+core, Q4OS Plasma + TDE, Arch, CachyOS, Fedora Workstation + KDE + 8
+Spins (Xfce, LXQt, Cinnamon, MATE, i3, Sway, Budgie, COSMIC) +
+Silverblue + Kinoite, CentOS Stream 9 boot + DVD, Rocky boot + DVD,
+AlmaLinux minimal, Devuan netinstall/desktop/live, openSUSE Tumbleweed,
+Kali installer + everything, Alpine standard + extended, Void Xfce +
+base, Gentoo minimal, Tails.
 
-Niche: Omarchy, Pond (Butterfly), Luma nightly, Voyager 26.04 LTS
-(Snap + Flatpak), Butterbian XFCE + Butterknife, Bluefin, Bazzite
-(KDE / GNOME / NVIDIA / Steam Deck), Aurora (+ NVIDIA).
+Flavors & remixes: Peppermint OS, SparkyLinux, Linux Lite, Ultramarine
+(Plasma + GNOME), Nobara (Desktop + Steam HTPC), Omarchy, Pond
+(Butterfly), Luma nightly, Voyager 26.04 LTS (Snap + Flatpak),
+Butterbian XFCE + Butterknife, Bluefin, Bazzite (KDE / GNOME / NVIDIA /
+Steam Deck), Aurora (+ NVIDIA).
 x86_64/amd64 first; other arches when a project's sums make them
 trivial to add.
+
+### Discovery cache (~1,250 distros, names only)
+
+Inspired by the archived `devnyxie/distro-api` project, `discover` scrapes
+DistroWatch's Linux search page for names, descriptions, popularity ranks
+and (with `--homepages`) official home links from `table.php`. It caches
+the result offline in `~/.cache/isowho/distrowatch.json`. DistroWatch
+publishes **no ISO URLs or checksums**, so these entries are kept separate
+from `CATALOG` and are never presented as downloadable: `discover` marks
+which names already have an `iso:<id>` resolver, and `resolve` on the
+others explains that no ISO resolver exists yet.
 
 ## Honest limits
 
 - Resolving needs network (official mirrors); search/list work offline
-  from the built-in catalog + cache.
+  from the built-in catalog + cache, as does `discover` once its
+  DistroWatch cache has been fetched.
+- Discovery entries are metadata only (DistroWatch does not publish ISO
+  URLs or checksums); only `CATALOG` entries can be resolved and downloaded.
 - Checksums prove the file matches what the mirror published; they are
   not a substitute for the distro's GPG signature where one exists.
 - `get` does not auto-verify after `wget -c` — run `isowho verify <id>

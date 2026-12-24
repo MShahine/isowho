@@ -27,7 +27,7 @@ export const defaultFetch: FetchText = async (url) => {
     try {
       const res = await fetch(url, {
         redirect: "follow",
-        headers: { "user-agent": "isowho/0.1 (+official ISO resolver)" },
+        headers: { "user-agent": "isowho/0.3 (+https://github.com/MShahine/isowho)" },
         signal: AbortSignal.timeout(30_000),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
@@ -101,7 +101,10 @@ export function compareVersions(a: string, b: string): number {
 }
 
 function versionOf(filename: string): string | undefined {
-  const m = filename.match(/(\d+(?:\.\d+){1,3}|\d{4}\.\d{2}\.\d{2}|\d{6,})/);
+  // Ignore arch tokens (x86_64, amd64, ...) so they aren't mistaken for versions.
+  const cleaned = filename.replace(/x86_64|amd64|aarch64|arm64|i?686|i386|(?:32|64)bit/gi, "");
+  // Multi-part versions first, then plain integers (LMDE 7, Zorin 18, Fedora 44).
+  const m = cleaned.match(/(\d+(?:\.\d+){1,3}|\d{4}\.\d{2}\.\d{2}|\d{6,}|\d+)/);
   return m?.[1];
 }
 
@@ -349,7 +352,9 @@ export async function resolveEntry(
     }
     case "page": {
       const html = await fetchText(spec.pageUrl);
-      const hrefs = [...html.matchAll(/href="([^"]+)"/gi)].map((m) => m[1]);
+      const hrefs = [
+        ...html.matchAll(/(?:href|data-url)="([^"]+)"/gi),
+      ].map((m) => m[1]);
       const href = hrefs.find((h) => spec.include.test(h));
       if (!href) throw new Error(`no ISO link matching ${spec.include} at ${spec.pageUrl}`);
       const filename =
@@ -358,12 +363,25 @@ export async function resolveEntry(
           .find((seg) => seg.endsWith(".iso")) ??
         basename(new URL(href, spec.pageUrl).pathname);
       let checksum: string | undefined;
+      let checksumSource = spec.pageUrl;
       if (spec.checksumPattern) {
         const flags = spec.checksumPattern.flags.includes("g")
           ? spec.checksumPattern.flags
           : spec.checksumPattern.flags + "g";
         const matches = [...html.matchAll(new RegExp(spec.checksumPattern.source, flags))];
         checksum = matches[spec.checksumIndex ?? 0]?.[1]?.toLowerCase();
+      } else if (spec.checksumHrefSuffix) {
+        const isoUrl = new URL(href, spec.pageUrl).toString();
+        const suffix = spec.checksumHrefSuffix;
+        const sumHref =
+          hrefs.find((h) => h.endsWith(suffix) && h.includes(filename)) ??
+          isoUrl + suffix;
+        checksumSource = new URL(sumHref, spec.pageUrl).toString();
+        const sums = parseSums(await fetchText(checksumSource));
+        checksum =
+          sums.find((s) => s.filename === filename)?.sha256 ?? sums[0]?.sha256;
+        if (!checksum)
+          throw new Error(`no sha256 in ${checksumSource}`);
       }
       const algo = spec.checksumAlgo ?? "sha256";
       return {
@@ -375,9 +393,59 @@ export async function resolveEntry(
         checksum,
         size: await sizeLookup(new URL(href, spec.pageUrl).toString()),
         version: versionOf(filename),
-        source: spec.pageUrl,
+        source: checksumSource,
         resolvedAt: new Date().toISOString(),
       };
+    }
+    case "sourceforge": {
+      const base = spec.baseUrl;
+      const dirs = spec.dirPattern
+        ? await sourceforgeDirs(base + (spec.path ?? ""), spec.dirPattern, fetchText)
+        : [""];
+      if (dirs.length === 0)
+        throw new Error(`no version dirs at ${base}${spec.path ?? ""}`);
+      let lastError: Error | undefined;
+      for (const dir of dirs.slice(0, 6)) {
+        try {
+          const path = (spec.path ?? "") + dir;
+          const pageUrl = base + path;
+          const html = await fetchText(pageUrl);
+          const m = html.match(/net\.sf\.files\s*=\s*(\{[\s\S]*?\});/);
+          if (!m) throw new Error(`no file list in ${pageUrl}`);
+          const files = JSON.parse(m[1]) as Record<
+            string,
+            { name?: string; type?: string; sha256?: string | null; download_url?: string }
+          >;
+          const isos = Object.values(files)
+            .filter(
+              (f) =>
+                f.type === "f" &&
+                f.name?.endsWith(".iso") &&
+                typeof f.sha256 === "string" &&
+                /^[a-f0-9]{64}$/i.test(f.sha256),
+            )
+            .map((f) => ({
+              filename: f.name!,
+              sha256: f.sha256!.toLowerCase(),
+              url: f.download_url ?? pageUrl + f.name,
+            }));
+          const hit = pickNewest(isos, spec.include, spec.exclude);
+          if (!hit) throw new Error(`no ISO matching ${spec.include} in ${pageUrl}`);
+          return {
+            id: entry.id,
+            filename: hit.filename,
+            url: hit.url,
+            sha256: hit.sha256,
+            size: await sizeLookup(hit.url),
+            version: versionOf(hit.filename),
+            source: pageUrl,
+            resolvedAt: new Date().toISOString(),
+          };
+        } catch (err) {
+          lastError = err as Error;
+        }
+      }
+      throw lastError ?? new Error(`could not resolve ${entry.id}`);
     }
     case "redirect-iso": {
       // Stable URL serves the ISO itself; filename rides the header.
@@ -400,6 +468,25 @@ export async function resolveEntry(
   }
 }
 
+/** SourceForge version dirs from the `net.sf.files` JSON on a /files/ page. */
+async function sourceforgeDirs(
+  pageUrl: string,
+  dirPattern: RegExp,
+  fetchText: FetchText,
+): Promise<string[]> {
+  const html = await fetchText(pageUrl);
+  const m = html.match(/net\.sf\.files\s*=\s*(\{[\s\S]*?\});/);
+  if (!m) throw new Error(`no file list in ${pageUrl}`);
+  const files = JSON.parse(m[1]) as Record<string, { type?: string }>;
+  return Object.keys(files)
+    .filter((name) => files[name].type === "d" && dirPattern.test(name))
+    .sort((a, b) => {
+      const va = a.match(dirPattern)?.[1] ?? "";
+      const vb = b.match(dirPattern)?.[1] ?? "";
+      return compareVersions(vb, va);
+    });
+}
+
 async function redirectFilename(url: string, fetchText: FetchText): Promise<string> {
   if (fetchText !== defaultFetch) {
     // Tests inject the filename as the fetched text.
@@ -410,7 +497,7 @@ async function redirectFilename(url: string, fetchText: FetchText): Promise<stri
   const res = await fetch(url, {
     method: "HEAD",
     redirect: "follow",
-    headers: { "user-agent": "isowho/0.2 (+official ISO resolver)" },
+    headers: { "user-agent": "isowho/0.3 (+https://github.com/MShahine/isowho)" },
     signal: AbortSignal.timeout(30_000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
