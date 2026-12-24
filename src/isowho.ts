@@ -8,25 +8,25 @@ import {
   formatSize,
   loadCache,
   resolveAndCache,
-  sha256File,
+  hashFile,
   which,
   type Resolved,
   type Via,
 } from "./core.ts";
 import { runTui } from "./tui.ts";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
-const HELP = `isowho ${VERSION} — every Linux ISO, official sources only
+const HELP = `isowho ${VERSION} — every Linux ISO, official + niche sources
 
 Usage:
   isowho [query]                 TUI: search, resolve, download (TTY only)
   isowho list [--family F] [--json]
   isowho search <query> [--json]
   isowho resolve <id> [--json]   fetch official checksum file, pin version+sha256
-  isowho get <id> [--via grabr|curl|print] [--dir DIR]
-                                 resolve, then download (grabr-rust default,
-                                 sha256 pinned + verified; curl fallback)
+  isowho get <id> [--via wget|print] [--dir DIR]
+                                 resolve, then download with wget -c
+                                 (resumes partials; checksum pinned)
   isowho verify <id> <file>      compare a downloaded ISO against official sha256
   isowho open <id>               open the official download page
   isowho sync [--json]           resolve the whole catalog into the cache
@@ -47,7 +47,8 @@ function printResolved(r: Resolved): void {
   console.log(`file    ${r.filename}`);
   if (r.version) console.log(`version ${r.version}`);
   console.log(`size    ${formatSize(r.size)}`);
-  console.log(`sha256  ${r.sha256}`);
+  const sum = r.checksum ?? r.sha256;
+  if (sum) console.log(`${(r.checksumAlgo ?? "sha256").padEnd(8)}${sum}`);
   console.log(`url     ${r.url}`);
   console.log(`source  ${r.source}`);
 }
@@ -124,8 +125,7 @@ async function main(argv: string[]): Promise<void> {
       resolvedCached: Object.keys(cache).length,
       cacheDir: cacheDir(),
       downloadDir: downloadDir(),
-      grabrRust: which("grabr-rust"),
-      curl: which("curl"),
+      wget: which("wget"),
     };
     if (json) console.log(JSON.stringify(checks, null, 2));
     else {
@@ -133,10 +133,9 @@ async function main(argv: string[]): Promise<void> {
       console.log(`catalog:   ${checks.catalog} ISOs (${FAMILIES.join(", ")})`);
       console.log(`resolved:  ${checks.resolvedCached} cached in ${checks.cacheDir}`);
       console.log(`downloads: ${checks.downloadDir}`);
-      console.log(`grabr-rust: ${checks.grabrRust ?? "not found (curl fallback)"}`);
-      console.log(`curl:       ${checks.curl ?? "not found"}`);
+      console.log(`wget:      ${checks.wget ?? "not found (needed for get)"}`);
     }
-    if (!checks.grabrRust && !checks.curl) process.exit(1);
+    if (!checks.wget) process.exit(1);
     return;
   }
 
@@ -185,14 +184,17 @@ async function main(argv: string[]): Promise<void> {
     if (!file || !existsSync(file)) fail(`file not found: ${file ?? ""}`, 2, json);
     try {
       const r = loadCache()[entry.id] ?? (await resolveAndCache(entry));
-      const actual = await sha256File(file);
-      const ok = actual === r.sha256;
+      const expected = r.checksum ?? r.sha256;
+      if (!expected) fail(`${entry.id} publishes no checksum to verify against`, 1, json);
+      const algo = r.checksumAlgo ?? "sha256";
+      const actual = await hashFile(file, algo);
+      const ok = actual === expected;
       if (json)
-        console.log(JSON.stringify({ id: entry.id, file, expected: r.sha256, actual, ok }, null, 2));
+        console.log(JSON.stringify({ id: entry.id, file, algo, expected, actual, ok }, null, 2));
       else {
-        console.log(`expected ${r.sha256}`);
+        console.log(`expected ${expected} (${algo})`);
         console.log(`actual   ${actual}`);
-        console.log(ok ? "✓ checksum matches official sha256" : "✗ MISMATCH — do not boot this ISO");
+        console.log(ok ? `✓ checksum matches official ${algo}` : "✗ MISMATCH — do not boot this ISO");
       }
       if (!ok) process.exit(3);
     } catch (err) {
@@ -206,12 +208,12 @@ async function main(argv: string[]): Promise<void> {
     const dirIdx = rest.indexOf("--dir");
     const dir = dirIdx >= 0 ? rest[dirIdx + 1] : downloadDir();
     let via = (viaIdx >= 0 ? rest[viaIdx + 1] : undefined) as Via | undefined;
-    if (via && !["grabr", "curl", "print"].includes(via))
-      fail(`--via must be grabr|curl|print`, 2, json);
-    if (!via) via = which("grabr-rust") ? "grabr" : "curl";
+    if (via && !["wget", "print"].includes(via))
+      fail(`--via must be wget|print`, 2, json);
+    if (!via) via = "wget";
     try {
       const r = await resolveAndCache(entry);
-      const command = buildDownloadCommand(r, via === "print" ? "grabr" : via, dir);
+      const command = buildDownloadCommand(r, "wget", dir);
       if (via === "print") {
         if (json) console.log(JSON.stringify({ ...r, command }, null, 2));
         else {
@@ -220,20 +222,15 @@ async function main(argv: string[]): Promise<void> {
         }
         return;
       }
-      if (via === "curl") mkdirSync(dir, { recursive: true });
+      if (via === "wget") mkdirSync(dir, { recursive: true });
       if (!json) {
         printResolved(r);
         console.log(`\n→ ${command.join(" ")}`);
       }
-      const proc = Bun.spawn(command, {
-        stdout: via === "curl" ? "inherit" : "pipe",
-        stderr: via === "curl" ? "inherit" : "pipe",
-      });
+      const proc = Bun.spawn(command, { stdout: "inherit", stderr: "inherit" });
       const code = await proc.exited;
       if (code !== 0) fail(`${command[0]} exited ${code}`, 1, json);
-      if (json) console.log(JSON.stringify({ ...r, via, queued: via === "grabr" }, null, 2));
-      else if (via === "grabr")
-        console.log(`✓ queued in grabr-rust — sha256 pinned, verified on completion`);
+      if (json) console.log(JSON.stringify({ ...r, via, downloaded: true }, null, 2));
       else console.log(`✓ downloaded — verify: isowho verify ${entry.id} ${dir}/${r.filename}`);
     } catch (err) {
       fail((err as Error).message, 1, json);

@@ -7,14 +7,14 @@ import {
   parseSums,
   resolveEntry,
 } from "../src/core.ts";
-import { handleKey, initialState, render, visibleEntries } from "../src/tui.ts";
+import { fitLine, handleKey, initialState, render, visibleEntries, visibleWidth } from "../src/tui.ts";
 
 const HASH = "a".repeat(64);
 const HASH2 = "b".repeat(64);
 
 describe("catalog", () => {
   test("broad, unique ids, official https sources", () => {
-    expect(CATALOG.length).toBeGreaterThanOrEqual(20);
+    expect(CATALOG.length).toBeGreaterThanOrEqual(38);
     expect(new Set(CATALOG.map((e) => e.id)).size).toBe(CATALOG.length);
     for (const e of CATALOG) {
       expect(e.homepage.startsWith("https://")).toBe(true);
@@ -28,6 +28,8 @@ describe("catalog", () => {
     expect(searchCatalog("kde").map((e) => e.id)).toContain("kubuntu");
     expect(searchCatalog("", "Arch").map((e) => e.id)).toContain("cachyos");
     expect(findEntry("ubuntu")?.name).toContain("Ubuntu");
+    for (const id of ["omarchy","pond","luma","voyager","butterbian","bluefin","bazzite","aurora"])
+      expect(findEntry(id)?.id).toBe(id);
     expect(searchCatalog("zzzznope")).toEqual([]);
   });
 });
@@ -134,17 +136,67 @@ describe("download command", () => {
     source: "https://example.test/sha256sums.txt",
     resolvedAt: "2026-12-24T00:00:00Z",
   };
-  test("grabr pins category + sha256", () => {
-    expect(buildDownloadCommand(resolved, "grabr", "/tmp/isos")).toEqual([
-      "grabr-rust", "add", resolved.url,
-      "--category", "iso", "--name", "archlinux-x86_64.iso",
-      "--sha256", HASH, "--output", "/tmp/isos",
+  test("wget -c resumes into the resolved filename", () => {
+    expect(buildDownloadCommand(resolved, "wget", "/tmp/isos")).toEqual([
+      "wget", "-c", "-O", "/tmp/isos/archlinux-x86_64.iso", resolved.url,
     ]);
   });
-  test("curl fallback", () => {
-    const cmd = buildDownloadCommand(resolved, "curl", "/tmp/isos");
-    expect(cmd[0]).toBe("curl");
-    expect(cmd).toContain("/tmp/isos/archlinux-x86_64.iso");
+});
+
+describe("niche resolvers (fake fetch)", () => {
+  test("github-latest omarchy", async () => {
+    const r = await resolveEntry(findEntry("omarchy")!, async (url) => {
+      if (url.includes("api.github.com")) return JSON.stringify({ tag_name: "v4.6.3" });
+      if (url.endsWith(".sha256")) return `${HASH}  omarchy-4.6.3-x86.iso`;
+      throw new Error(url);
+    });
+    expect(r.filename).toBe("omarchy-4.6.3-x86.iso");
+    expect(r.version).toBe("4.6.3");
+    expect(r.sha256).toBe(HASH);
+  });
+  test("embedded-json luma picks newest nightly", async () => {
+    const page = [
+      String.raw`"filename":"luma-nightly-20261214.1.iso","bytes":100,"sha256":"${HASH2}","visibility":"public","url":"/get/nightly/luma-nightly-20261214.1"`,
+      String.raw`"filename":"luma-nightly-20261223.1.iso","bytes":200,"sha256":"${HASH}","visibility":"public","url":"/get/nightly/luma-nightly-20261223.1"`,
+      String.raw`\"filename\":\"luma-nightly-20261223.2.iso\",\"bytes\":300,\"sha256\":\"${HASH2}\",\"visibility\":\"public\",\"url\":\"/get/aarch64/nightly/luma-nightly-20261223.2\"`,
+    ].join(" ");
+    const r = await resolveEntry(findEntry("luma")!, async () => page);
+    expect(r.filename).toBe("luma-nightly-20261223.1.iso");
+    expect(r.url).toBe("https://simplyluma.com/get/nightly/luma-nightly-20261223.1");
+    expect(r.size).toBe(200);
+  });
+  test("page voyager sha1, snap vs flatpak index", async () => {
+    const page = `<a href="https://sourceforge.net/projects/voyagerlive/files/Voyager-26.04.1-lts-amd64.iso/download">snap</a>
+      <a href="https://sourceforge.net/projects/voyagerlive/files/Voyager-26.04.1-lts-flatpak-amd64.iso/download">flat</a>
+      SHA1: ${"a".repeat(40)} SHA1: ${"b".repeat(40)}`;
+    const snap = await resolveEntry(findEntry("voyager")!, async () => page);
+    expect(snap.filename).toBe("Voyager-26.04.1-lts-amd64.iso");
+    expect(snap.checksumAlgo).toBe("sha1");
+    expect(snap.checksum).toBe("a".repeat(40));
+    const flat = await resolveEntry(findEntry("voyager-flatpak")!, async () => page);
+    expect(flat.checksum).toBe("b".repeat(40));
+  });
+  test("listing butterbian absolute-path hrefs", async () => {
+    const r = await resolveEntry(findEntry("butterbian")!, async (url) => {
+      if (url.endsWith(".sha256")) return `${HASH}  butterbian-xfce-0.7.0-trixie-20261213.iso`;
+      return '<a href="/butterbian-xfce-0.7.0-trixie-20261213.iso">iso</a><a href="/butterknife-0.5.1-trixie-20261213.iso">k</a>';
+    });
+    expect(r.filename).toBe("butterbian-xfce-0.7.0-trixie-20261213.iso");
+    expect(r.url).toBe("https://get.butterbian.org/butterbian-xfce-0.7.0-trixie-20261213.iso");
+  });
+  test("redirect-iso pond", async () => {
+    const r = await resolveEntry(findEntry("pond")!, async (url) => {
+      if (url === "https://releases.butterfly.so/iso") return "pond-installer-0.1.7-x86_64.iso";
+      if (url.endsWith(".sha256")) return `${HASH}  pond-installer-0.1.7-x86_64.iso`;
+      throw new Error(url);
+    });
+    expect(r.filename).toBe("pond-installer-0.1.7-x86_64.iso");
+    expect(r.version).toBe("0.1.7");
+  });
+  test("direct bazzite CHECKSUM", async () => {
+    const r = await resolveEntry(findEntry("bazzite")!, async () => `${HASH}  bazzite-stable-amd64.iso`);
+    expect(r.filename).toBe("bazzite-stable-amd64.iso");
+    expect(r.sha256).toBe(HASH);
   });
 });
 
@@ -154,7 +206,24 @@ describe("tui", () => {
     const frame = render(state, 112, 34);
     expect(frame).toContain("ISOWHO");
     expect(frame).toContain("Arch Linux");
-    expect(frame).toContain("get via grabr");
+    expect(frame).toContain("get via wget -c");
+  });
+  test("every rendered line fits the terminal exactly (no wrap overlap)", () => {
+    for (const [cols, rows] of [[112, 34], [80, 24], [60, 20], [200, 50]] as const) {
+      const state = initialState();
+      state.resolved["ubuntu"] = {
+        id: "ubuntu", filename: "ubuntu-26.04.1-desktop-amd64.iso",
+        url: "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso",
+        sha256: HASH, size: 6_000_000_000, version: "26.04.1",
+        source: "https://releases.ubuntu.com/26.04/SHA256SUMS",
+        resolvedAt: "2026-12-24T00:00:00Z",
+      };
+      state.popup = ["✓ downloaded with wget -c", "verify: isowho verify ubuntu <file>"];
+      for (const line of render(state, cols, rows).split("\n"))
+        expect(visibleWidth(line)).toBe(cols);
+    }
+    expect(visibleWidth(fitLine("\x1b[1mhello world this is long\x1b[0m", 5))).toBe(5);
+    expect(visibleWidth(fitLine("hi", 5))).toBe(5);
   });
   test("typing searches, uppercase commands, tab cycles family", () => {
     const state = initialState();

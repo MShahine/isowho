@@ -1,15 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="546" height="146" viewBox="0 0 546 146" role="img" aria-label="isowho doctor">
-<rect width="546" height="146" rx="10" fill="#FAEBC8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="613" height="127" viewBox="0 0 613 127" role="img" aria-label="isowho doctor">
+<rect width="613" height="127" rx="10" fill="#FAEBC8"/>
 <rect x="16.0" y="3" width="101.2" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">isowho 0.1.0</text>
-<rect x="16.0" y="22" width="514.2" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="35" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">catalog:   26 ISOs (Debian, Arch, Red Hat, SUSE, Independent)</text>
+<text x="16.0" y="16" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">isowho 0.2.0</text>
+<rect x="16.0" y="22" width="581.7" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="35" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">catalog:   40 ISOs (Debian, Arch, Red Hat, SUSE, Independent, Atomic)</text>
 <rect x="16.0" y="41" width="320.3" height="19" fill="#FAEBC8"/>
 <text x="16.0" y="54" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">resolved:  3 cached in ~/.cache/isowho</text>
 <rect x="16.0" y="60" width="337.2" height="19" fill="#FAEBC8"/>
 <text x="16.0" y="73" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">downloads: /home/soufiane/Downloads/isos</text>
-<rect x="16.0" y="79" width="404.6" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="92" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">grabr-rust: /home/soufiane/.local/bin/grabr-rust</text>
-<rect x="16.0" y="98" width="210.8" height="19" fill="#FAEBC8"/>
-<text x="16.0" y="111" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">curl:       /usr/bin/curl</text>
+<rect x="16.0" y="79" width="202.3" height="19" fill="#FAEBC8"/>
+<text x="16.0" y="92" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#16191F" xml:space="preserve">wget:      /usr/bin/wget</text>
 </svg>

@@ -1,7 +1,8 @@
 // isowho catalog — every entry resolves against the distro's own official
-// mirror at runtime (checksum file or directory listing), so versions are
-// never hardcoded here and never go stale. Only official sources: if a
-// distro does not publish a checksum we can parse, it does not ship.
+// source at runtime (checksum file, directory listing, release API or the
+// project's download page), so versions are never hardcoded here and never
+// go stale. Mainstream and niche distros alike; checksums pinned wherever
+// the project publishes one (Voyager publishes SHA1 only — labelled so).
 
 export type ResolveSpec =
   | {
@@ -47,6 +48,43 @@ export type ResolveSpec =
       /** Stable "current" ISO URL that redirects to the real file. */
       url: string;
       checksumUrl: string;
+    }
+  | {
+      kind: "github-latest";
+      /** owner/repo whose latest release tag versions the ISO. */
+      repo: string;
+      /** ISO filename template; {version} = tag without leading v. */
+      filenameTemplate: string;
+      /** Base URL the ISO + `<iso>.sha256` live under. */
+      baseUrl: string;
+    }
+  | {
+      kind: "embedded-json";
+      /** Official page embedding JSON image records (filename/sha256/url). */
+      pageUrl: string;
+      include: RegExp;
+      /** Drop records whose url matches (e.g. other arches on the page). */
+      excludeUrl?: RegExp;
+      /** Origin prepended to relative record urls. */
+      origin: string;
+    }
+  | {
+      kind: "page";
+      /** Official download page linking the ISO (and maybe a checksum). */
+      pageUrl: string;
+      /** Matches the ISO href on the page. */
+      include: RegExp;
+      /** Checksum printed on the page, capture group 1; nth match wins. */
+      checksumPattern?: RegExp;
+      checksumIndex?: number;
+      checksumAlgo?: "sha256" | "sha1";
+    }
+  | {
+      kind: "redirect-iso";
+      /** Stable URL serving the current ISO with a filename header. */
+      url: string;
+      /** Base URL where `<filename>.sha256` lives. */
+      checksumBaseUrl: string;
     };
 
 export interface IsoEntry {
@@ -459,6 +497,221 @@ export const CATALOG: IsoEntry[] = [
     resolve: {
       kind: "json-iso",
       url: "https://tails.net/install/v2/Tails/amd64/stable/latest.json",
+    },
+  },
+  // ---------------------------------------------------------- niche picks
+  {
+    id: "omarchy",
+    name: "Omarchy",
+    family: "Arch",
+    desktop: "Hyprland",
+    arch: "x86_64",
+    homepage: "https://omarchy.org/",
+    blurb: "Opinionated Arch + Hyprland setup by DHH's team.",
+    resolve: {
+      kind: "github-latest",
+      repo: "omacom/omarchy",
+      filenameTemplate: "omarchy-{version}-x86.iso",
+      baseUrl: "https://iso.omarchy.org/",
+    },
+  },
+  {
+    id: "pond",
+    name: "Pond (Butterfly)",
+    family: "Arch",
+    desktop: "niri",
+    arch: "x86_64",
+    homepage: "https://www.butterfly.so/pond",
+    blurb: "Butterfly's Arch-based OS, niri compositor, early preview.",
+    resolve: {
+      kind: "redirect-iso",
+      url: "https://releases.butterfly.so/iso",
+      checksumBaseUrl: "https://releases.butterfly.so/iso/",
+    },
+  },
+  {
+    id: "luma",
+    name: "Luma (nightly)",
+    family: "Red Hat",
+    desktop: "Prairie",
+    arch: "x86_64",
+    homepage: "https://simplyluma.com/download/desktop",
+    blurb: "Fedora-based OS with Prairie desktop, alpha nightly ISO.",
+    resolve: {
+      kind: "embedded-json",
+      pageUrl: "https://simplyluma.com/download/desktop",
+      include: /^luma-nightly-[\d.]+\.iso$/,
+      excludeUrl: /aarch64|arm64/,
+      origin: "https://simplyluma.com",
+    },
+  },
+  {
+    id: "voyager",
+    name: "Voyager 26.04 LTS",
+    family: "Debian",
+    desktop: "GNOME",
+    arch: "amd64",
+    homepage: "https://voyagerlive.org/voyager-26-04-lts/",
+    blurb: "French Ubuntu LTS remix, polished GNOME (SHA1 published).",
+    resolve: {
+      kind: "page",
+      pageUrl: "https://voyagerlive.org/voyager-26-04-lts/",
+      include: /Voyager-[\d.]+-lts-amd64\.iso/,
+      checksumPattern: /SHA1:\s*([a-f0-9]{40})/i,
+      checksumIndex: 0,
+      checksumAlgo: "sha1",
+    },
+  },
+  {
+    id: "voyager-flatpak",
+    name: "Voyager 26.04 LTS (Flatpak)",
+    family: "Debian",
+    desktop: "GNOME",
+    arch: "amd64",
+    homepage: "https://voyagerlive.org/voyager-26-04-lts/",
+    blurb: "Voyager LTS, lighter Flatpak edition (SHA1 published).",
+    resolve: {
+      kind: "page",
+      pageUrl: "https://voyagerlive.org/voyager-26-04-lts/",
+      include: /Voyager-[\d.]+-lts-flatpak-amd64\.iso/,
+      checksumPattern: /SHA1:\s*([a-f0-9]{40})/i,
+      checksumIndex: 1,
+      checksumAlgo: "sha1",
+    },
+  },
+  {
+    id: "butterbian",
+    name: "Butterbian XFCE",
+    family: "Debian",
+    desktop: "Xfce",
+    arch: "amd64",
+    homepage: "https://butterbian.org/",
+    blurb: "Debian Trixie + Btrfs snapshots, themed Xfce.",
+    resolve: {
+      kind: "listing",
+      listingUrl: "https://get.butterbian.org/",
+      include: /^butterbian-xfce-[\d.]+-trixie-\d+\.iso$/,
+      checksumSuffix: ".sha256",
+    },
+  },
+  {
+    id: "butterknife",
+    name: "Butterknife",
+    family: "Debian",
+    desktop: "Installer",
+    arch: "amd64",
+    homepage: "https://butterbian.org/",
+    blurb: "Butterbian's TUI installer, pick your desktop.",
+    resolve: {
+      kind: "listing",
+      listingUrl: "https://get.butterbian.org/",
+      include: /^butterknife-[\d.]+-trixie-\d+\.iso$/,
+      checksumSuffix: ".sha256",
+    },
+  },
+  {
+    id: "bluefin",
+    name: "Bluefin",
+    family: "Atomic",
+    desktop: "GNOME",
+    arch: "x86_64",
+    homepage: "https://projectbluefin.io/",
+    blurb: "Universal Blue's atomic GNOME desktop, stable stream.",
+    resolve: {
+      kind: "direct",
+      url: "https://projectbluefin.dev/bluefin-stable-x86_64.iso",
+      checksumUrl:
+        "https://projectbluefin.dev/bluefin-stable-x86_64.iso-CHECKSUM",
+    },
+  },
+  {
+    id: "bazzite",
+    name: "Bazzite (KDE)",
+    family: "Atomic",
+    desktop: "KDE Plasma",
+    arch: "x86_64",
+    homepage: "https://bazzite.gg/",
+    blurb: "Gaming-first atomic Fedora, KDE desktop edition.",
+    resolve: {
+      kind: "direct",
+      url: "https://download.bazzite.gg/bazzite-stable-amd64.iso",
+      checksumUrl:
+        "https://download.bazzite.gg/bazzite-stable-amd64.iso-CHECKSUM",
+    },
+  },
+  {
+    id: "bazzite-gnome",
+    name: "Bazzite (GNOME)",
+    family: "Atomic",
+    desktop: "GNOME",
+    arch: "x86_64",
+    homepage: "https://bazzite.gg/",
+    blurb: "Bazzite gaming image, GNOME desktop edition.",
+    resolve: {
+      kind: "direct",
+      url: "https://download.bazzite.gg/bazzite-gnome-stable-amd64.iso",
+      checksumUrl:
+        "https://download.bazzite.gg/bazzite-gnome-stable-amd64.iso-CHECKSUM",
+    },
+  },
+  {
+    id: "bazzite-nvidia",
+    name: "Bazzite (KDE, NVIDIA)",
+    family: "Atomic",
+    desktop: "KDE Plasma",
+    arch: "x86_64",
+    homepage: "https://bazzite.gg/",
+    blurb: "Bazzite KDE with NVIDIA drivers baked in.",
+    resolve: {
+      kind: "direct",
+      url: "https://download.bazzite.gg/bazzite-nvidia-stable-amd64.iso",
+      checksumUrl:
+        "https://download.bazzite.gg/bazzite-nvidia-stable-amd64.iso-CHECKSUM",
+    },
+  },
+  {
+    id: "bazzite-deck",
+    name: "Bazzite (Steam Deck)",
+    family: "Atomic",
+    desktop: "Gamescope",
+    arch: "x86_64",
+    homepage: "https://bazzite.gg/",
+    blurb: "Bazzite handheld/Steam Deck image.",
+    resolve: {
+      kind: "direct",
+      url: "https://download.bazzite.gg/bazzite-deck-stable-amd64.iso",
+      checksumUrl:
+        "https://download.bazzite.gg/bazzite-deck-stable-amd64.iso-CHECKSUM",
+    },
+  },
+  {
+    id: "aurora",
+    name: "Aurora",
+    family: "Atomic",
+    desktop: "KDE Plasma",
+    arch: "x86_64",
+    homepage: "https://getaurora.dev/",
+    blurb: "Universal Blue's atomic KDE workstation, stable stream.",
+    resolve: {
+      kind: "direct",
+      url: "https://dl.getaurora.dev/aurora-stable-x86_64.iso",
+      checksumUrl:
+        "https://dl.getaurora.dev/aurora-stable-x86_64.iso-CHECKSUM",
+    },
+  },
+  {
+    id: "aurora-nvidia",
+    name: "Aurora (NVIDIA)",
+    family: "Atomic",
+    desktop: "KDE Plasma",
+    arch: "x86_64",
+    homepage: "https://getaurora.dev/",
+    blurb: "Aurora with NVIDIA open kernel modules.",
+    resolve: {
+      kind: "direct",
+      url: "https://dl.getaurora.dev/aurora-nvidia-open-stable-x86_64.iso",
+      checksumUrl:
+        "https://dl.getaurora.dev/aurora-nvidia-open-stable-x86_64.iso-CHECKSUM",
     },
   },
 ];

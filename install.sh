@@ -18,7 +18,7 @@
 #   ISOWHO_TARBALL_URL     full tarball URL override (mirrors / testing)
 #   ISOWHO_DRY_RUN=1       print the plan, change nothing
 #
-# Requires Bun (https://bun.sh) to build; grabr-rust or curl at runtime to download.
+# Requires Bun (https://bun.sh) to build; wget at runtime to download.
 # The installer never installs Bun for you and never uses sudo.
 set -eu
 
@@ -81,8 +81,8 @@ if ! command -v bun >/dev/null 2>&1; then
   echo "  Install it from https://bun.sh, then re-run this installer." >&2
   exit 1
 fi
-if ! command -v git >/dev/null 2>&1; then
-  echo "isowho install: warning: 'curl or grabr-rust needed to download ISOs."
+if ! command -v wget >/dev/null 2>&1; then
+  echo "isowho install: warning: wget is needed to download ISOs."
 fi
 
 TMP_DIR=""
@@ -152,4 +152,4 @@ esac
 echo "Installed: $INSTALL_DIR/isowho"
 "$INSTALL_DIR/isowho" --version
 echo "Restart your shell or run: export PATH=\"$INSTALL_DIR:\$PATH\""
-echo "Then: isowho   (search ISOs, Enter downloads via grabr-rust)"
+echo "Then: isowho   (search ISOs, Enter downloads via wget -c)"

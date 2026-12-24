@@ -8,7 +8,10 @@ export interface Resolved {
   id: string;
   filename: string;
   url: string;
+  /** Empty when the project publishes no sha256 (see checksumAlgo). */
   sha256: string;
+  checksumAlgo?: "sha256" | "sha1";
+  checksum?: string;
   size?: number;
   version?: string;
   source: string;
@@ -74,9 +77,8 @@ export function parseListing(html: string): string[] {
   const out: string[] = [];
   for (const m of html.matchAll(/href="([^"]+)"/gi)) {
     let href = m[1];
-    if (href.startsWith("?") || href.startsWith("/") || href.includes("://"))
-      continue;
-    href = href.replace(/^\.\//, "");
+    if (href.startsWith("?") || href.includes("://")) continue;
+    href = href.replace(/^\.\//, "").replace(/^\//, "");
     try {
       href = decodeURIComponent(href);
     } catch {
@@ -297,7 +299,127 @@ export async function resolveEntry(
       }
       throw lastError ?? new Error(`could not resolve ${entry.id}`);
     }
+    case "github-latest": {
+      const data = JSON.parse(
+        await fetchText(`https://api.github.com/repos/${spec.repo}/releases/latest`),
+      ) as { tag_name?: string };
+      const version = (data.tag_name ?? "").replace(/^v/, "");
+      if (!version) throw new Error(`no release tag for ${spec.repo}`);
+      const filename = spec.filenameTemplate.replace("{version}", version);
+      const checksumUrl = `${spec.baseUrl}${filename}.sha256`;
+      const sums = parseSums(await fetchText(checksumUrl));
+      const hit = sums.find((x) => x.filename === filename) ?? sums[0];
+      if (!hit) throw new Error(`no sha256 in ${checksumUrl}`);
+      return {
+        id: entry.id,
+        filename,
+        url: spec.baseUrl + filename,
+        sha256: hit.sha256,
+        size: hit.size ?? (await sizeLookup(spec.baseUrl + filename)),
+        version,
+        source: checksumUrl,
+        resolvedAt: new Date().toISOString(),
+      };
+    }
+    case "embedded-json": {
+      // Page embeds escaped JSON records: filename/bytes/sha256/url.
+      const html = (await fetchText(spec.pageUrl)).replace(/\\"/g, '"');
+      const records = [
+        ...html.matchAll(
+          /"filename":"([^"]+\.iso)","bytes":(\d+),"sha256":"([a-f0-9]{64})"(?:,"visibility":"[^"]*")?,"url":"([^"]+)"/g,
+        ),
+      ].map((m) => ({
+        filename: m[1],
+        size: Number(m[2]),
+        sha256: m[3],
+        url: m[4].startsWith("http") ? m[4] : spec.origin + m[4],
+      }));
+      const hit = pickNewest(records.filter((r) => !spec.excludeUrl?.test(r.url)), spec.include);
+      if (!hit) throw new Error(`no ISO record matching ${spec.include} at ${spec.pageUrl}`);
+      return {
+        id: entry.id,
+        filename: hit.filename,
+        url: hit.url,
+        sha256: hit.sha256,
+        size: hit.size,
+        version: versionOf(hit.filename),
+        source: spec.pageUrl,
+        resolvedAt: new Date().toISOString(),
+      };
+    }
+    case "page": {
+      const html = await fetchText(spec.pageUrl);
+      const hrefs = [...html.matchAll(/href="([^"]+)"/gi)].map((m) => m[1]);
+      const href = hrefs.find((h) => spec.include.test(h));
+      if (!href) throw new Error(`no ISO link matching ${spec.include} at ${spec.pageUrl}`);
+      const filename =
+        new URL(href, spec.pageUrl).pathname
+          .split("/")
+          .find((seg) => seg.endsWith(".iso")) ??
+        basename(new URL(href, spec.pageUrl).pathname);
+      let checksum: string | undefined;
+      if (spec.checksumPattern) {
+        const flags = spec.checksumPattern.flags.includes("g")
+          ? spec.checksumPattern.flags
+          : spec.checksumPattern.flags + "g";
+        const matches = [...html.matchAll(new RegExp(spec.checksumPattern.source, flags))];
+        checksum = matches[spec.checksumIndex ?? 0]?.[1]?.toLowerCase();
+      }
+      const algo = spec.checksumAlgo ?? "sha256";
+      return {
+        id: entry.id,
+        filename,
+        url: new URL(href, spec.pageUrl).toString(),
+        sha256: algo === "sha256" ? (checksum ?? "") : "",
+        checksumAlgo: checksum ? algo : undefined,
+        checksum,
+        size: await sizeLookup(new URL(href, spec.pageUrl).toString()),
+        version: versionOf(filename),
+        source: spec.pageUrl,
+        resolvedAt: new Date().toISOString(),
+      };
+    }
+    case "redirect-iso": {
+      // Stable URL serves the ISO itself; filename rides the header.
+      const filename = await redirectFilename(spec.url, fetchText);
+      const checksumUrl = spec.checksumBaseUrl + filename + ".sha256";
+      const sums = parseSums(await fetchText(checksumUrl));
+      const hit = sums.find((x) => x.filename === filename) ?? sums[0];
+      if (!hit) throw new Error(`no sha256 in ${checksumUrl}`);
+      return {
+        id: entry.id,
+        filename,
+        url: spec.checksumBaseUrl + filename,
+        sha256: hit.sha256,
+        size: hit.size ?? (await sizeLookup(spec.checksumBaseUrl + filename)),
+        version: versionOf(filename),
+        source: checksumUrl,
+        resolvedAt: new Date().toISOString(),
+      };
+    }
   }
+}
+
+async function redirectFilename(url: string, fetchText: FetchText): Promise<string> {
+  if (fetchText !== defaultFetch) {
+    // Tests inject the filename as the fetched text.
+    const name = (await fetchText(url)).trim();
+    if (!name.endsWith(".iso")) throw new Error(`no ISO filename at ${url}`);
+    return basename(name);
+  }
+  const res = await fetch(url, {
+    method: "HEAD",
+    redirect: "follow",
+    headers: { "user-agent": "isowho/0.2 (+official ISO resolver)" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  const disposition = res.headers.get("content-disposition") ?? "";
+  const name =
+    disposition.match(/filename="?([^";]+\.iso)"?/i)?.[1] ??
+    basename(new URL(res.url).pathname);
+  if (!name.endsWith(".iso")) throw new Error(`no ISO filename at ${url}`);
+  return name;
 }
 
 // ------------------------------------------------------------------- cache
@@ -335,7 +457,7 @@ export async function resolveAndCache(
 
 // --------------------------------------------------------------- downloads
 
-export type Via = "grabr" | "curl" | "print";
+export type Via = "wget" | "print";
 
 export function downloadDir(): string {
   const dir = process.env.ISOWHO_DIR ?? join(homedir(), "Downloads", "isos");
@@ -347,26 +469,13 @@ export function buildDownloadCommand(
   via: Via,
   dir = downloadDir(),
 ): string[] {
-  if (via === "grabr") {
-    const cmd = [
-      "grabr-rust",
-      "add",
-      resolved.url,
-      "--category",
-      "iso",
-      "--name",
-      resolved.filename,
-    ];
-    if (resolved.sha256) cmd.push("--sha256", resolved.sha256);
-    if (dir) cmd.push("--output", dir);
-    return cmd;
-  }
+  // wget -c resumes partial ISOs into the resolved filename, even when
+  // a stable URL (Pond, SourceForge) redirects elsewhere.
+  void via;
   return [
-    "curl",
-    "-L",
-    "--fail",
-    "--progress-bar",
-    "-o",
+    "wget",
+    "-c",
+    "-O",
     join(dir, resolved.filename),
     resolved.url,
   ];
@@ -382,9 +491,9 @@ export function which(bin: string): string | null {
   return existsSync(local) ? local : null;
 }
 
-export function sha256File(path: string): Promise<string> {
+export function hashFile(path: string, algo: "sha256" | "sha1" = "sha256"): Promise<string> {
   return new Promise((resolve, reject) => {
-    const hash = createHash("sha256");
+    const hash = createHash(algo);
     createReadStream(path)
       .on("data", (chunk) => hash.update(chunk))
       .on("end", () => resolve(hash.digest("hex")))
@@ -403,3 +512,5 @@ export function formatSize(bytes?: number): string {
   }
   return `${n.toFixed(n >= 100 ? 0 : 1)} ${units[i]}`;
 }
+
+export const sha256File = (path: string) => hashFile(path, "sha256");

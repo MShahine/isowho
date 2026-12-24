@@ -2,9 +2,9 @@
 
 # isowho
 
-**Every Linux ISO in your terminal — official sources only, sha256 pinned before download.**
+**Every Linux ISO in your terminal — official + niche sources, checksum pinned, `wget -c` download.**
 
-![version](https://img.shields.io/badge/version-0.1.0-FF6B1A) ![license](https://img.shields.io/badge/license-MIT-028391) ![bun](https://img.shields.io/badge/Bun-zero_deps-16191F) ![TUI+CLI](https://img.shields.io/badge/TUI%2BCLI-museum-FAEBC8)
+![version](https://img.shields.io/badge/version-0.2.0-FF6B1A) ![license](https://img.shields.io/badge/license-MIT-028391) ![bun](https://img.shields.io/badge/Bun-zero_deps-16191F) ![TUI+CLI](https://img.shields.io/badge/TUI%2BCLI-museum-FAEBC8)
 
 </div>
 
@@ -12,12 +12,10 @@
 
 You want a fresh ISO. The distro site wants you to click through three
 pages, pick a mirror, and trust that the file you got is the file they
-published. isowho skips the ceremony: search 26 official ISOs from the
-terminal, resolve the current version against the distro's **own checksum
-file**, and hand the download to
-[grabr-rust](https://github.com/LinuxCTRL/grabr) with the sha256 pinned —
-so the checksum is verified when the download completes, not whenever you
-remember to check.
+published. isowho skips the ceremony: search 40 ISOs — mainstream and
+niche — from the terminal, resolve the current version against the
+project's **own checksum source**, and download with plain `wget -c`, so
+a dropped connection resumes instead of restarting a 6 GB ISO.
 
 Part of the `*who` series: [ghwho](https://github.com/MShahine/ghwho)
 (which GitHub account), envwho, pathwho, hackwho — same museum palette,
@@ -38,8 +36,7 @@ less install.sh && sh install.sh
 
 Or from a clone: `./install.sh`. Builds a single binary at
 `~/.local/bin/isowho`, adds it to PATH idempotently, no sudo. Requires
-[Bun](https://bun.sh) to build; downloads use `grabr-rust` if present,
-else `curl`.
+[Bun](https://bun.sh) to build and `wget` to download.
 
 > The one-liner goes live once the repo is pushed to GitHub.
 
@@ -49,8 +46,8 @@ else `curl`.
 isowho                    # TUI: type to search, Enter downloads
 isowho search kde         # plain search (scripts, pipes)
 isowho resolve arch       # pin current version + sha256 from official sums
-isowho get ubuntu         # resolve + queue in grabr-rust, sha256 pinned
-isowho get kali --via curl --dir ~/isos
+isowho get ubuntu         # resolve + wget -c (resumes partials)
+isowho get omarchy --dir ~/isos
 isowho verify debian ~/Downloads/isos/debian-13.8.0-amd64-netinst.iso
 isowho sync               # resolve the whole catalog into the cache
 isowho doctor
@@ -66,14 +63,20 @@ distro publishes truth, and `resolve` fetches it live:
 | Official checksum file (`SHA256SUMS`, `CHECKSUM`, `sha256sum.txt`) | Arch, Debian, Kali, Rocky, Alma |
 | Version directories + sums file | Ubuntu LTS + flavors, Mint, Fedora |
 | Directory listing + per-ISO `.sha256` | Alpine, CachyOS, Gentoo, Void |
-| Stable "current" URL + checksum | openSUSE Tumbleweed |
+| Stable "current" URL + checksum | openSUSE Tumbleweed, Bluefin, Bazzite, Aurora |
 | Official JSON manifest | Tails |
+| GitHub latest release + `.sha256` sidecar | Omarchy |
+| Download page with embedded JSON records | Luma |
+| Download page link + printed checksum | Voyager (SHA1) |
+| Stable URL serving the ISO + sidecar | Pond |
+| Project download listing + `.sha256` | Butterbian / Butterknife |
 
 Both checksum formats distros publish are parsed
 (`<hash>  <file>` and `SHA256 (<file>) = <hash>`), the newest matching ISO
 wins, and a freshly-created empty version directory falls through to the
-previous one instead of breaking. If a distro doesn't publish a parseable
-checksum, it doesn't ship in the catalog — no checksum, no entry.
+previous one instead of breaking. Checksums are pinned wherever the
+project publishes one; Voyager publishes SHA1 only, so it is labelled
+SHA1 everywhere instead of pretending otherwise.
 
 Resolved results cache in `~/.cache/isowho/resolved.json`; the TUI marks
 resolved entries ✓.
@@ -86,7 +89,7 @@ resolved entries ✓.
 | ↑ / ↓ | move |
 | Tab | cycle family filter (Debian, Arch, Red Hat, …) |
 | R | resolve selected (official checksum fetch, async + spinner) |
-| Enter | get: resolve if needed, queue in grabr-rust (curl fallback), popup on done |
+| Enter | get: resolve if needed, download with `wget -c`, popup on done |
 | C | copy ISO URL |
 | O | open official download page |
 | Esc | clear search, then quit |
@@ -101,11 +104,11 @@ Uppercase commands, lowercase types into search — searching `arch` or
 | `list [--family F] [--json]` | catalog, ✓ = resolved |
 | `search <query> [--json]` | search name / desktop / family / arch |
 | `resolve <id> [--json]` | fetch official sums, pin version + sha256 + size |
-| `get <id> [--via grabr\|curl\|print] [--dir DIR]` | resolve, then download |
+| `get <id> [--via wget\|print] [--dir DIR]` | resolve, then `wget -c` download |
 | `verify <id> <file>` | sha256 a local ISO vs official (exit 3 on mismatch) |
 | `open <id>` | official download page |
-| `sync [--json]` | resolve all 26, report failures honestly |
-| `doctor [--json]` | catalog, cache, grabr-rust/curl presence |
+| `sync [--json]` | resolve the whole catalog, report failures honestly |
+| `doctor [--json]` | catalog, cache, wget presence |
 
 Environment: `ISOWHO_DIR` (default `~/Downloads/isos`), `ISOWHO_CACHE`,
 `NO_COLOR`. Exit codes: 0 ok · 1 error · 2 usage · 3 checksum mismatch.
@@ -114,12 +117,17 @@ Environment: `ISOWHO_DIR` (default `~/Downloads/isos`), `ISOWHO_CACHE`,
 
 ## Catalog
 
-Ubuntu Desktop/Server LTS, Kubuntu, Xubuntu, Lubuntu, Debian netinst +
-DVD-1, Linux Mint Cinnamon/MATE/Xfce, Arch, CachyOS, Fedora Workstation +
-KDE, Rocky boot + DVD, AlmaLinux minimal, openSUSE Tumbleweed, Kali
-installer + everything, Alpine standard + extended, Void Xfce + base,
-Gentoo minimal, Tails. x86_64/amd64 first; other arches when a distro's
-official sums make them trivial to add.
+Mainstream: Ubuntu Desktop/Server LTS, Kubuntu, Xubuntu, Lubuntu,
+Debian netinst + DVD-1, Linux Mint Cinnamon/MATE/Xfce, Arch, CachyOS,
+Fedora Workstation + KDE, Rocky boot + DVD, AlmaLinux minimal, openSUSE
+Tumbleweed, Kali installer + everything, Alpine standard + extended,
+Void Xfce + base, Gentoo minimal, Tails.
+
+Niche: Omarchy, Pond (Butterfly), Luma nightly, Voyager 26.04 LTS
+(Snap + Flatpak), Butterbian XFCE + Butterknife, Bluefin, Bazzite
+(KDE / GNOME / NVIDIA / Steam Deck), Aurora (+ NVIDIA).
+x86_64/amd64 first; other arches when a project's sums make them
+trivial to add.
 
 ## Honest limits
 
@@ -127,9 +135,9 @@ official sums make them trivial to add.
   from the built-in catalog + cache.
 - Checksums prove the file matches what the mirror published; they are
   not a substitute for the distro's GPG signature where one exists.
-- `get --via curl` does not auto-verify — it prints the `verify` command.
-  grabr-rust verifies on completion because the sha256 is pinned at queue
-  time.
+- `get` does not auto-verify after `wget -c` — run `isowho verify <id>
+  <file>`; the checksum was pinned from the official source at resolve
+  time. Voyager's published checksum is SHA1, weaker than SHA256.
 - Mirror layouts change; `sync` reports per-distro failures instead of
   hiding them, and the resolver falls through empty version dirs.
 

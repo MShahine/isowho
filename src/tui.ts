@@ -44,7 +44,7 @@ export function initialState(query = ""): TuiState {
     family: null,
     selected: 0,
     resolved: loadCache(),
-    status: `${CATALOG.length} official ISOs · type to search · Enter downloads via grabr-rust`,
+    status: `${CATALOG.length} ISOs · type to search · Enter downloads with wget -c`,
     busy: null,
     popup: null,
     quit: false,
@@ -62,6 +62,31 @@ function pad(s: string, w: number): string {
   return trunc(s, w).padEnd(w);
 }
 
+/** Visible width ignoring ANSI escapes. */
+export function visibleWidth(s: string): number {
+  return s.replace(/\x1b\[[0-9;]*m/g, "").length;
+}
+
+/** Truncate/pad to exactly `w` visible cells, ANSI-aware. */
+export function fitLine(s: string, w: number): string {
+  let out = "";
+  let width = 0;
+  for (let i = 0; i < s.length && width < w; ) {
+    if (s[i] === "\x1b") {
+      const m = s.slice(i).match(/^\x1b\[[0-9;]*m/);
+      if (m) {
+        out += m[0];
+        i += m[0].length;
+        continue;
+      }
+    }
+    out += s[i];
+    i++;
+    width++;
+  }
+  return out + " ".repeat(Math.max(0, w - width));
+}
+
 function chips(items: [string, string][]): string {
   return items
     .map(
@@ -75,7 +100,7 @@ export function render(state: TuiState, cols = 112, rows = 34): string {
   const entries = visibleEntries(state);
   const sel = entries[Math.min(state.selected, entries.length - 1)];
   const lines: string[] = [];
-  const head = `${fg(C.vermillion)}${BOLD()}ISOWHO${RESET}${bg(C.cream)}${fg(C.teal)} every Linux ISO, official sources only${RESET}`;
+  const head = `${fg(C.vermillion)}${BOLD()}ISOWHO${RESET}${bg(C.cream)}${fg(C.teal)} every Linux ISO, official + niche${RESET}`;
   const fam = state.family ? ` · family: ${state.family}` : "";
   lines.push(`${head}   ${fg(C.ink)}search: ${BOLD()}${state.query || "…"}${RESET}${bg(C.cream)}${fg(C.teal)}${fam}${RESET}`);
   lines.push(`${fg(C.orange)}${"─".repeat(cols)}${RESET}`);
@@ -102,11 +127,17 @@ export function render(state: TuiState, cols = 112, rows = 34): string {
       detail.push(`file    ${trunc(r.filename, detailW - 8)}`);
       if (r.version) detail.push(`version ${r.version}`);
       detail.push(`size    ${formatSize(r.size)}`);
-      detail.push(`sha256  ${r.sha256.slice(0, 16)}…${r.sha256.slice(-8)}`);
+      const sum = r.checksum ?? r.sha256;
+      const algo = r.checksumAlgo ?? "sha256";
+      detail.push(
+        sum
+          ? `${algo.padEnd(8)}${sum.slice(0, 16)}…${sum.slice(-8)}`
+          : `${DIM()}checksum not published${RESET}`,
+      );
       detail.push(`${DIM()}source  ${trunc(r.source, detailW - 8)}${RESET}`);
       detail.push("");
       detail.push(
-        `${fg(C.orange)}Enter${RESET} → grabr-rust add --category iso --sha256 …`,
+        `${fg(C.orange)}Enter${RESET} → wget -c ${trunc(r.filename, Math.max(8, detailW - 14))}`,
       );
     } else {
       detail.push("");
@@ -145,19 +176,22 @@ export function render(state: TuiState, cols = 112, rows = 34): string {
       ["↑↓", "move"],
       ["Tab", "family"],
       ["R", "resolve"],
-      ["Enter", "get via grabr"],
+      ["Enter", "get via wget -c"],
       ["C", "copy URL"],
       ["O", "open page"],
       ["Esc", "quit"],
     ]),
   );
   lines.push(
-    `${DIM()}official mirrors only · sha256 pinned before download · grabr-rust verifies on completion${RESET}`,
+    `${DIM()}official sources · checksum pinned before download · wget -c resumes partials${RESET}`,
   );
 
+  // Every line is fitted to exactly `cols` visible cells. A line wider
+  // than the terminal wraps, and the next redraw (cursor-home, no clear)
+  // then leaves the wrapped remainder behind — the overlap garbage.
   let frame = lines
     .slice(0, rows)
-    .map((l) => `${bg(C.cream)}${fg(C.ink)}${l}${RESET}`)
+    .map((l) => `${bg(C.cream)}${fg(C.ink)}${fitLine(l, cols)}${RESET}`)
     .join("\n");
 
   if (state.popup) {
@@ -173,8 +207,8 @@ export function render(state: TuiState, cols = 112, rows = 34): string {
     const leftPad = Math.max(0, Math.floor((cols - w) / 2));
     box.forEach((l, i) => {
       frameLines[top + i] =
-        " ".repeat(leftPad) +
-        `${bg(C.paper)}${fg(C.ink)}${BOLD()}${l}${RESET}`;
+        `${bg(C.cream)}${" ".repeat(leftPad)}${bg(C.paper)}${fg(C.ink)}${BOLD()}${l}${RESET}` +
+        `${bg(C.cream)}${" ".repeat(Math.max(0, cols - leftPad - w))}${RESET}`;
     });
     frame = frameLines.join("\n");
   }
@@ -301,32 +335,30 @@ export async function runTui(query = ""): Promise<void> {
         await copyText(resolved.url);
         state.status = `copied ${resolved.url}`;
       } else if (action.type === "get") {
-        const via = which("grabr-rust") ? "grabr" : "curl";
-        const cmd = buildDownloadCommand(resolved, via);
-        state.busy =
-          via === "grabr"
-            ? `handing ${resolved.filename} to grabr-rust…`
-            : `downloading with curl (grabr-rust not found)…`;
+        const cmd = buildDownloadCommand(resolved, "wget");
+        state.busy = `downloading ${resolved.filename} with wget -c…`;
         draw();
-        const proc = Bun.spawn(cmd, {
-          stdout: via === "curl" ? "inherit" : "pipe",
-          stderr: via === "curl" ? "inherit" : "pipe",
-        });
+        // wget owns the terminal while it runs: leave alt-screen so its
+        // progress bar is readable, then come back for the popup.
+        cleanup();
+        const proc = Bun.spawn(cmd, { stdout: "inherit", stderr: "inherit" });
         const code = await proc.exited;
+        out.write("\x1b[?1049h\x1b[?25l");
+        process.stdin.setRawMode?.(true);
+        const sum = resolved.checksum ?? resolved.sha256;
+        const algo = resolved.checksumAlgo ?? "sha256";
         state.popup =
           code === 0
             ? [
                 `✓ ${resolved.filename}`,
-                via === "grabr"
-                  ? "queued in grabr-rust (category iso, sha256 pinned —"
-                  : "downloaded with curl to ~/Downloads/isos —",
-                via === "grabr"
-                  ? "it verifies the checksum on completion)"
-                  : `verify: isowho verify ${entry.id} <file>`,
-                `sha256 ${resolved.sha256.slice(0, 24)}…`,
+                "downloaded with wget -c to ~/Downloads/isos —",
+                sum
+                  ? `verify: isowho verify ${entry.id} <file> (${algo} pinned)`
+                  : "no checksum published by the project",
+                sum ? `${algo} ${sum.slice(0, 24)}…` : "",
               ]
             : [
-                `✗ ${cmd[0]} exited ${code}`,
+                `✗ wget exited ${code} — rerun to resume with -c`,
                 `try: isowho get ${entry.id} --via print`,
               ];
         state.status =
